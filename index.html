@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AngelaHarveyHFv7 - CRM, Invoicing, Email & Accounting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --color-primary: #C2152F;
+            --color-primary-light: #E8697D;
+            --color-bg: #F8F8F8;
+            --color-surface: #FFFFFF;
+            --color-text: #333333;
+            --color-text-light: #666666;
+            --color-border: #E0E0E0;
+            --color-success: #22C55E;
+            --color-warning: #F59E0B;
+            --color-error: #EF4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+    .app-header-logo {
+    width: 2060px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+        .app-header-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .app-header-text h1 {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .app-header-text p {
+            font-size: 13px;
+            opacity: 0.95;
+        }
+
+        .app-header-text small {
+            display: block;
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto 40px;
+            padding: 0 15px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: var(--color-surface);
+            border-radius: 8px;
+            padding: 16px;
+            border-left: 4px solid var(--color-primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .metric-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-light);
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .section {
+            background: var(--color-surface);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            border-bottom: 2px solid var(--color-border);
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 8px 16px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-light);
+        }
+
+        .tab-button.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content { display: none; margin-top: 10px; }
+        .tab-content.active { display: block; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .form-group { margin-bottom: 10px; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(194,21,47,0.18);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        button {
+            border-radius: 6px;
+            border: none;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-primary { background: var(--color-primary); color: #fff; }
+        .btn-secondary { background: var(--color-border); color: var(--color-text); }
+        .btn-success { background: var(--color-success); color: #fff; }
+        .btn-warning { background: var(--color-warning); color: #fff; }
+        .btn-danger { background: var(--color-error); color: #fff; }
+        .btn-small { padding: 4px 8px; font-size: 11px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 8px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--color-border);
+            text-align: left;
+        }
+
+        thead { background: var(--color-bg); }
+
+        tr:hover { background: #fafafa; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-Active\ Member {
+            background: rgba(34,197,94,0.16);
+            color: #15803D;
+        }
+
+        .status-Prospect {
+            background: rgba(245,158,11,0.18);
+            color: #B45309;
+        }
+
+        .status-Paused {
+            background: rgba(59,130,246,0.18);
+            color: #1D4ED8;
+        }
+
+        .status-Inactive {
+            background: rgba(107,114,128,0.18);
+            color: #374151;
+        }
+
+        .status-paid {
+            background: rgba(34,197,94,0.16);
+            color: #15803D;
+        }
+
+        .status-unpaid {
+            background: rgba(239,68,68,0.16);
+            color: #B91C1C;
+        }
+
+        .info-box {
+            font-size: 12px;
+            padding: 10px;
+            border-radius: 6px;
+            background: #EFF6FF;
+            border-left: 4px solid #3B82F6;
+            margin-bottom: 10px;
+        }
+
+        .email-textarea {
+            width: 100%;
+            height: 120px;
+            font-family: inherit;
+            font-size: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+            padding: 8px;
+        }
+
+        .invoice-view {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 18px 20px;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .invoice-logo {
+            width: 2060px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .invoice-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .invoice-business {
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .invoice-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 4px;
+        }
+
+        .invoice-details, .invoice-member, .invoice-summary {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .invoice-summary table { width: 100%; }
+
+        .invoice-summary th, .invoice-summary td {
+            padding: 6px;
+            font-size: 13px;
+        }
+
+        .invoice-summary thead tr { background:#F3F4F6; }
+        .invoice-summary tfoot tr { background:#F9FAFB; }
+
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .invoice-view {
+                border: none;
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-header no-print">
+        <div class="app-header-logo">
+            <img src="images/IMG_9310.png" alt="Angela Harvey Logo">
+        </div>
+        <div class="app-header-text">
+            <h1>Angela Harvey Health & Wellness</h1>
+            <p>CRM, Invoicing, Email & Accounting Console - Version 7</p>
+            <small>Mindset Matters • Email: harveyfamilywi@att.net • Phone: 262-389-0729</small>
+        </div>
+    </div>
+
+    <div class="container no-print">
+        <div class="dashboard">
+            <div class="metric-card">
+                <div class="metric-label">Active Members</div>
+                <div class="metric-value" id="metricActiveMembers">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Prospects</div>
+                <div class="metric-value" id="metricProspects">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Invoices This Month</div>
+                <div class="metric-value" id="metricInvoices">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Revenue This Month</div>
+                <div class="metric-value" id="metricRevenue">$0</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(event,'tabMembers')">Members</button>
+                <button class="tab-button" onclick="switchTab(event,'tabAddEdit')">Add / Edit Member</button>
+                <button class="tab-button" onclick="switchTab(event,'tabInvoices')">Invoices</button>
+                <button class="tab-button" onclick="switchTab(event,'tabEmailBlast')">Email Blast</button>
+                <button class="tab-button" onclick="switchTab(event,'tabEmailInvoice')">Email Invoice</button>
+                <button class="tab-button" onclick="switchTab(event,'tabAccounting')">Accounting</button>
+                <button class="tab-button" onclick="switchTab(event,'tabExport')">Export / Backup</button>
+            </div>
+
+            <!-- Members -->
+            <div id="tabMembers" class="tab-content active">
+                <div class="section-title">Member Database</div>
+                <div class="info-box">
+                    Manage all members here. Edit updates records in place (no delete/duplicate). Status controls invoicing and email blast segments.
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Join Date</th>
+                                <th>Last Invoice</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                            <tr><td colspan="7" style="text-align:center;color:#999;">No members yet. Add your first member.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add / Edit Member -->
+            <div id="tabAddEdit" class="tab-content">
+                <div class="section-title">Add / Edit Member</div>
+                <div class="info-box">
+                    Click Edit in the Members tab to load a member here. Saving will update that member using their ID; only Delete removes them.
+                </div>
+                <form onsubmit="saveMember(event)">
+                    <input type="hidden" id="editingMemberId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input id="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status *</label>
+                            <select id="status" required>
+                                <option value="">Select...</option>
+                                <option value="Active Member">Active Member</option>
+                                <option value="Prospect">Prospect</option>
+                                <option value="Paused">Paused</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="joinDate">Join Date *</label>
+                            <input type="date" id="joinDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="street">Street</label>
+                            <input id="street">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input id="city">
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input id="state" maxlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP</label>
+                            <input id="zip">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3"></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-primary" id="memberSubmitBtn">Save Member</button>
+                        <button type="button" class="btn-secondary" onclick="resetMemberForm()">Clear / New</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Invoices -->
+            <div id="tabInvoices" class="tab-content">
+                <div class="section-title">Invoices</div>
+                <div class="info-box">
+                    Generate monthly invoices for Active Members at $25. Invoices use your script logo and a professional layout suitable for print/PDF.
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceMonth">Invoice Month</label>
+                        <input type="month" id="invoiceMonth">
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button type="button" class="btn-primary" onclick="generateMonthlyInvoices()">Generate Invoices for Active Members</button>
+                    </div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Member</th>
+                                <th>Email</th>
+                                <th>Period</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoicesTableBody">
+                            <tr><td colspan="7" style="text-align:center;color:#999;">No invoices yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Email Blast -->
+            <div id="tabEmailBlast" class="tab-content">
+                <div class="section-title">Email Blast & Marketing</div>
+                <div class="info-box">
+                    Build bulk email lists directly from member records by status. Copy the final list into BCC in Gmail/Outlook.
+                </div>
+                <div class="form-group">
+                    <label style="font-weight:600;">Quick Add by Member Status:</label>
+                    <div class="button-group">
+                        <button type="button" class="btn-primary" onclick="addSegmentToBlast('Active Member')">+ Active Members</button>
+                        <button type="button" class="btn-primary" onclick="addSegmentToBlast('Prospect')">+ Prospects</button>
+                        <button type="button" class="btn-primary" onclick="addSegmentToBlast('Paused')">+ Paused</button>
+                        <button type="button" class="btn-primary" onclick="addSegmentToBlast('Inactive')">+ Inactive</button>
+                        <button type="button" class="btn-secondary" onclick="buildBlastAll()">Build List (All Members)</button>
+                        <button type="button" class="btn-secondary" onclick="clearBlastList()">Clear List</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="blastSubject">Email Subject (optional)</label>
+                    <input type="text" id="blastSubject" placeholder="e.g., January Wellness Update">
+                </div>
+
+                <div class="form-group">
+                    <label for="blastMessage">Email Message (optional)</label>
+                    <textarea id="blastMessage" rows="5" placeholder="Draft your email message here..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-warning" onclick="copyBlastList()">Copy Emails</button>
+                </div>
+
+                <div class="form-group" style="margin-top:10px;">
+                    <label>Ready-to-Copy Email List:</label>
+                    <textarea id="blastEmailList" rows="6" readonly placeholder="Emails will appear here, separated by semicolons..."></textarea>
+                </div>
+            </div>
+
+            <!-- Email Invoice -->
+            <div id="tabEmailInvoice" class="tab-content">
+                <div class="section-title">Email Individual Invoice</div>
+                <div class="info-box">
+                    Choose an invoice, preview with your logo, then print/save as PDF or open a pre-filled email to the member.
+                </div>
+                <div class="form-group">
+                    <label for="emailInvoiceSelect">Select Invoice</label>
+                    <select id="emailInvoiceSelect" onchange="loadSelectedInvoiceForEmail()">
+                        <option value="">-- Choose invoice --</option>
+                    </select>
+                </div>
+                <div id="emailInvoicePreview" class="invoice-view" style="margin-top:10px;display:none;"></div>
+                <div class="button-group" style="margin-top:10px;">
+                    <button type="button" class="btn-success" onclick="printCurrentInvoice()">Print / Save PDF</button>
+                    <button type="button" class="btn-warning" onclick="emailCurrentInvoice()">Email via Default Client</button>
+                </div>
+                <div class="form-group" style="margin-top:10px;">
+                    <label>Optional Email Body Template:</label>
+                    <textarea id="emailBodyTemplate" class="email-textarea">
+Dear {{memberName}},
+
+Please find your monthly invoice for {{period}}.
+
+Amount due: ${{amount}}.
+
+Thank you for being part of Angela Harvey Health & Wellness!
+
+Best regards,
+Angela Harvey
+                    </textarea>
+                </div>
+            </div>
+
+            <!-- Accounting -->
+            <div id="tabAccounting" class="tab-content">
+                <div class="section-title">Accounting Summary</div>
+                <div class="info-box">
+                    High-level view of monthly invoicing, cash in, and outstanding balances, plus a simple aging report for unpaid invoices.
+                </div>
+
+                <h4 style="margin:10px 0 6px;">Monthly Summary</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Total Invoiced</th>
+                            <th>Total Paid</th>
+                            <th>Outstanding</th>
+                        </tr>
+                    </thead>
+                    <tbody id="acctMonthlyBody">
+                        <tr><td colspan="4" style="text-align:center;color:#999;">No invoice data yet.</td></tr>
+                    </tbody>
+                </table>
+
+                <h4 style="margin:18px 0 6px;">Aging Report (Unpaid)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Email</th>
+                            <th>0–30 days</th>
+                            <th>31–60 days</th>
+                            <th>61–90 days</th>
+                            <th>90+ days</th>
+                        </tr>
+                    </thead>
+                    <tbody id="acctAgingBody">
+                        <tr><td colspan="6" style="text-align:center;color:#999;">No unpaid invoices.</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="button-group" style="margin-top:12px;">
+                    <button type="button" class="btn-success" onclick="exportInvoiceLedgerCSV()">Export Invoice Ledger CSV</button>
+                    <button type="button" class="btn-success" onclick="exportAgingCSV()">Export Aging CSV</button>
+                </div>
+            </div>
+
+            <!-- Export -->
+            <div id="tabExport" class="tab-content">
+                <div class="section-title">Export / Backup</div>
+                <div class="info-box">
+                    Export your members and invoices for backup or analysis. All data is stored only in your browser for this app.
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn-success" onclick="exportMembersCSV()">Export Members CSV</button>
+                    <button type="button" class="btn-success" onclick="exportDatabaseJSON()">Export Full JSON</button>
+                    <button type="button" class="btn-danger" onclick="clearAllData()">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden container for print -->
+    <div id="printInvoiceContainer" style="display:none;"></div>
+
+    <script>
+        const STORAGE_KEY_V7 = 'AngelaHarveyHFv7_DB';
+        const MONTHLY_AMOUNT = 25;
+
+        function loadDB() {
+            const raw = localStorage.getItem(STORAGE_KEY_V7);
+            if (!raw) return { members: [], invoices: [] };
+            try { return JSON.parse(raw); }
+            catch { return { members: [], invoices: [] }; }
+        }
+
+        function saveDB(db) {
+            localStorage.setItem(STORAGE_KEY_V7, JSON.stringify(db));
+            refreshUI();
+        }
+
+        function refreshUI() {
+            renderMembers();
+            renderInvoices();
+            updateMetrics();
+            refreshInvoiceSelect();
+            renderAccounting();
+        }
+
+        function switchTab(e, id) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            if (e && e.target) e.target.classList.add('active');
+            document.getElementById(id).classList.add('active');
+        }
+
+        function resetMemberForm() {
+            document.getElementById('editingMemberId').value = '';
+            document.getElementById('memberSubmitBtn').textContent = 'Save Member';
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('status').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('joinDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('street').value = '';
+            document.getElementById('city').value = '';
+            document.getElementById('state').value = '';
+            document.getElementById('zip').value = '';
+            document.getElementById('notes').value = '';
+        }
+
+        function saveMember(event) {
+            event.preventDefault();
+            const db = loadDB();
+            const idField = document.getElementById('editingMemberId');
+            const editingId = idField.value ? Number(idField.value) : null;
+
+            const memberData = {
+                id: editingId || Date.now(),
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                status: document.getElementById('status').value,
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                joinDate: document.getElementById('joinDate').value,
+                street: document.getElementById('street').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                state: document.getElementById('state').value.trim(),
+                zip: document.getElementById('zip').value.trim(),
+                notes: document.getElementById('notes').value.trim()
+            };
+
+            if (!memberData.firstName || !memberData.lastName || !memberData.email ||
+                !memberData.phone || !memberData.status || !memberData.joinDate) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (editingId) {
+                const idx = db.members.findIndex(m => m.id === editingId);
+                if (idx !== -1) {
+                    const existing = db.members[idx];
+                    memberData.lastInvoice = existing.lastInvoice || null;
+                    db.members[idx] = memberData;
+                }
+            } else {
+                memberData.lastInvoice = null;
+                db.members.push(memberData);
+            }
+
+            saveDB(db);
+            alert('Member saved.');
+            resetMemberForm();
+            switchTab({target: document.querySelector('.tab-button:nth-child(1)')}, 'tabMembers');
+        }
+
+        function renderMembers() {
+            const db = loadDB();
+            const tbody = document.getElementById('membersTableBody');
+            if (!db.members.length) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;">No members yet. Add your first member.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = db.members.map(m => {
+                const statusClass = 'status-' + m.status.replace(/\s+/g, '\\ ');
+                const name = m.firstName + ' ' + m.lastName;
+                const lastInv = m.lastInvoice ? new Date(m.lastInvoice).toLocaleDateString() : 'N/A';
+                return `
+                    <tr>
+                        <td>${name}</td>
+                        <td><span class="status-badge ${statusClass}">${m.status}</span></td>
+                        <td>${m.email}</td>
+                        <td>${m.phone}</td>
+                        <td>${new Date(m.joinDate).toLocaleDateString()}</td>
+                        <td>${lastInv}</td>
+                        <td>
+                            <button class="btn-small btn-secondary" onclick="startEditMember(${m.id})">Edit</button>
+                            <button class="btn-small btn-danger" onclick="deleteMember(${m.id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function startEditMember(id) {
+            const db = loadDB();
+            const member = db.members.find(m => m.id === id);
+            if (!member) return;
+            document.getElementById('editingMemberId').value = member.id;
+            document.getElementById('memberSubmitBtn').textContent = 'Update Member';
+            document.getElementById('firstName').value = member.firstName;
+            document.getElementById('lastName').value = member.lastName;
+            document.getElementById('status').value = member.status;
+            document.getElementById('email').value = member.email;
+            document.getElementById('phone').value = member.phone;
+            document.getElementById('joinDate').value = member.joinDate;
+            document.getElementById('street').value = member.street || '';
+            document.getElementById('city').value = member.city || '';
+            document.getElementById('state').value = member.state || '';
+            document.getElementById('zip').value = member.zip || '';
+            document.getElementById('notes').value = member.notes || '';
+
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelector('.tab-button:nth-child(2)').classList.add('active');
+            document.getElementById('tabAddEdit').classList.add('active');
+        }
+
+        function deleteMember(id) {
+            if (!confirm('Delete this member and all their invoices?')) return;
+            const db = loadDB();
+            db.members = db.members.filter(m => m.id !== id);
+            db.invoices = db.invoices.filter(inv => inv.memberId !== id);
+            saveDB(db);
+            alert('Member and related invoices removed.');
+        }
+
+        function generateMonthlyInvoices() {
+            const monthInput = document.getElementById('invoiceMonth').value;
+            if (!monthInput) {
+                alert('Please choose an invoice month.');
+                return;
+            }
+            const db = loadDB();
+            const activeMembers = db.members.filter(m => m.status === 'Active Member');
+            if (!activeMembers.length) {
+                alert('No Active Members to invoice.');
+                return;
+            }
+            let created = 0;
+            activeMembers.forEach(m => {
+                const exists = db.invoices.some(inv => inv.memberId === m.id && inv.month === monthInput);
+                if (!exists) {
+                    const invoice = {
+                        id: Date.now() + Math.random(),
+                        memberId: m.id,
+                        amount: MONTHLY_AMOUNT,
+                        status: 'unpaid',
+                        month: monthInput,
+                        dateCreated: new Date().toISOString()
+                    };
+                    db.invoices.push(invoice);
+                    m.lastInvoice = invoice.dateCreated;
+                    created++;
+                }
+            });
+            saveDB(db);
+            alert('Generated ' + created + ' new invoice(s).');
+        }
+
+        function renderInvoices() {
+            const db = loadDB();
+            const tbody = document.getElementById('invoicesTableBody');
+            if (!db.invoices.length) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;">No invoices yet.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = db.invoices.map(inv => {
+                const member = db.members.find(m => m.id === inv.memberId);
+                const name = member ? (member.firstName + ' ' + member.lastName) : 'Unknown';
+                const email = member ? member.email : '';
+                const statusClass = 'status-' + inv.status;
+                const period = new Date(inv.month + '-01').toLocaleDateString('en-US',{month:'short',year:'numeric'});
+                return `
+                    <tr>
+                        <td>#${String(inv.id).slice(0,8).toUpperCase()}</td>
+                        <td>${name}</td>
+                        <td>${email}</td>
+                        <td>${period}</td>
+                        <td>$${inv.amount.toFixed(2)}</td>
+                        <td><span class="status-badge ${statusClass}">${inv.status === 'paid' ? 'Paid' : 'Unpaid'}</span></td>
+                        <td>
+                            <button class="btn-small btn-success" onclick="markInvoicePaid(${inv.id})">Mark Paid</button>
+                            <button class="btn-small btn-secondary" onclick="previewInvoice(${inv.id})">View / Print</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function markInvoicePaid(id) {
+            const db = loadDB();
+            const inv = db.invoices.find(i => i.id === id);
+            if (!inv) return;
+            inv.status = 'paid';
+            saveDB(db);
+        }
+
+        function buildInvoiceHTML(inv, member) {
+            const period = new Date(inv.month + '-01').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+            const createdDate = new Date(inv.dateCreated).toLocaleDateString();
+            const address = [member.street, member.city, member.state, member.zip].filter(Boolean).join(', ');
+            const statusText = inv.status === 'paid' ? 'PAID' : 'UNPAID';
+
+            return `
+                <div class="invoice-view">
+                    <div class="invoice-header">
+                        <div class="invoice-logo">
+                            <img src="images/IMG_9310.png" alt="Angela Harvey Health & Wellness">
+                        </div>
+                        <div class="invoice-business">
+                            <div class="invoice-title">INVOICE</div>
+                            <div><strong>Angela Harvey Health & Wellness</strong></div>
+                            <div>Mindset Matters</div>
+                            <div>Email: harveyfamilywi@att.net</div>
+                            <div>Phone: 262-389-0729</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:12px;">
+                        <div class="invoice-member">
+                            <strong>Bill To:</strong><br>
+                            ${member.firstName} ${member.lastName}<br>
+                            ${member.email}<br>
+                            ${address || ''}
+                        </div>
+                        <div class="invoice-details" style="text-align:right;">
+                            <div><strong>Invoice #:</strong> ${String(inv.id).slice(0,8).toUpperCase()}</div>
+                            <div><strong>Invoice Date:</strong> ${createdDate}</div>
+                            <div><strong>Period:</strong> ${period}</div>
+                            <div>
+                                <strong>Status:</strong>
+                                <span style="
+                                    display:inline-block;
+                                    padding:2px 8px;
+                                    border-radius:999px;
+                                    font-size:11px;
+                                    font-weight:600;
+                                    color:${inv.status === 'paid' ? '#166534' : '#B91C1C'};
+                                    background:${inv.status === 'paid'
+                                        ? 'rgba(34,197,94,0.18)'
+                                        : 'rgba(239,68,68,0.18)'};">
+                                    ${statusText}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="invoice-summary">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th style="text-align:right;">Qty</th>
+                                    <th style="text-align:right;">Rate</th>
+                                    <th style="text-align:right;">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Monthly Wellness Membership</td>
+                                    <td style="text-align:right;">1</td>
+                                    <td style="text-align:right;">$${inv.amount.toFixed(2)}</td>
+                                    <td style="text-align:right;">$${inv.amount.toFixed(2)}</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" style="text-align:right;">Total</td>
+                                    <td style="text-align:right;">$${inv.amount.toFixed(2)}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="invoice-details" style="margin-top:10px;font-size:12px;">
+                        Thank you for being part of Angela Harvey Health & Wellness.<br>
+                        Questions about this invoice? Email harveyfamilywi@att.net or call 262-389-0729.
+                    </div>
+                </div>
+            `;
+        }
+
+        let currentPrintInvoiceId = null;
+
+        function previewInvoice(id) {
+            const db = loadDB();
+            const inv = db.invoices.find(i => i.id === id);
+            if (!inv) return;
+            const member = db.members.find(m => m.id === inv.memberId);
+            if (!member) {
+                alert('Member not found for this invoice.');
+                return;
+            }
+            const html = buildInvoiceHTML(inv, member);
+            const container = document.getElementById('printInvoiceContainer');
+            container.innerHTML = html;
+            container.style.display = 'block';
+            currentPrintInvoiceId = id;
+            window.print();
+            container.style.display = 'none';
+        }
+
+        function updateMetrics() {
+            const db = loadDB();
+            const active = db.members.filter(m => m.status === 'Active Member').length;
+            const prospects = db.members.filter(m => m.status === 'Prospect').length;
+            const currentMonth = new Date().toISOString().slice(0,7);
+            const invoicesThisMonth = db.invoices.filter(i => i.month === currentMonth).length;
+            const revenue = db.invoices
+                .filter(i => i.month === currentMonth)
+                .reduce((sum, i) => sum + i.amount, 0);
+
+            document.getElementById('metricActiveMembers').textContent = active;
+            document.getElementById('metricProspects').textContent = prospects;
+            document.getElementById('metricInvoices').textContent = invoicesThisMonth;
+            document.getElementById('metricRevenue').textContent = '$' + revenue.toFixed(2);
+        }
+
+        function refreshInvoiceSelect() {
+            const db = loadDB();
+            const select = document.getElementById('emailInvoiceSelect');
+            const currentVal = select.value;
+            select.innerHTML = '<option value="">-- Choose invoice --</option>';
+            db.invoices.forEach(inv => {
+                const member = db.members.find(m => m.id === inv.memberId);
+                if (!member) return;
+                const label = `${String(inv.id).slice(0,8).toUpperCase()} - ${member.firstName} ${member.lastName} (${new Date(inv.month + '-01').toLocaleDateString('en-US',{month:'short',year:'numeric'})})`;
+                const opt = document.createElement('option');
+                opt.value = inv.id;
+                opt.textContent = label;
+                select.appendChild(opt);
+            });
+            if (currentVal) select.value = currentVal;
+        }
+
+        function loadSelectedInvoiceForEmail() {
+            const id = Number(document.getElementById('emailInvoiceSelect').value);
+            const previewDiv = document.getElementById('emailInvoicePreview');
+            if (!id) {
+                previewDiv.style.display = 'none';
+                previewDiv.innerHTML = '';
+                currentPrintInvoiceId = null;
+                return;
+            }
+            const db = loadDB();
+            const inv = db.invoices.find(i => i.id === id);
+            const member = db.members.find(m => m.id === inv.memberId);
+            if (!inv || !member) return;
+            const html = buildInvoiceHTML(inv, member);
+            previewDiv.innerHTML = html;
+            previewDiv.style.display = 'block';
+            currentPrintInvoiceId = id;
+        }
+
+        function printCurrentInvoice() {
+            if (!currentPrintInvoiceId) {
+                alert('Choose an invoice first.');
+                return;
+            }
+            const db = loadDB();
+            const inv = db.invoices.find(i => i.id === currentPrintInvoiceId);
+            const member = db.members.find(m => m.id === inv.memberId);
+            const html = buildInvoiceHTML(inv, member);
+            const container = document.getElementById('printInvoiceContainer');
+            container.innerHTML = html;
+            container.style.display = 'block';
+            window.print();
+            container.style.display = 'none';
+        }
+
+        function emailCurrentInvoice() {
+            if (!currentPrintInvoiceId) {
+                alert('Choose an invoice first.');
+                return;
+            }
+            const db = loadDB();
+            const inv = db.invoices.find(i => i.id === currentPrintInvoiceId);
+            const member = db.members.find(m => m.id === inv.memberId);
+            if (!member) {
+                alert('Member not found for this invoice.');
+                return;
+            }
+            const period = new Date(inv.month + '-01').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+            const subject = encodeURIComponent('Invoice - ' + period + ' - Angela Harvey Health & Wellness');
+            const template = document.getElementById('emailBodyTemplate').value;
+            const bodyText = template
+                .replace(/{{memberName}}/g, member.firstName + ' ' + member.lastName)
+                .replace(/{{period}}/g, period)
+                .replace(/{{amount}}/g, inv.amount.toFixed(2));
+            const body = encodeURIComponent(bodyText);
+            window.location.href = `mailto:${member.email}?subject=${subject}&body=${body}`;
+        }
+
+        // Email Blast
+        function getEmailsByStatus(filter) {
+            const db = loadDB();
+            const emails = [];
+            db.members.forEach(m => {
+                if (filter === 'all' || m.status === filter) {
+                    if (m.email) {
+                        const email = m.email.trim();
+                        if (email && !emails.includes(email)) emails.push(email);
+                    }
+                }
+            });
+            return emails;
+        }
+
+        function addSegmentToBlast(status) {
+            const box = document.getElementById('blastEmailList');
+            const current = box.value.trim();
+            const existing = current ? current.split(';').map(e => e.trim()).filter(Boolean) : [];
+            const segment = getEmailsByStatus(status);
+            const newOnes = segment.filter(e => !existing.includes(e));
+            if (!newOnes.length) {
+                alert('No new ' + status.toLowerCase() + ' emails to add.');
+                return;
+            }
+            const combined = existing.concat(newOnes);
+            box.value = combined.join('; ');
+            alert(newOnes.length + ' ' + status.toLowerCase() + ' email(s) added. Total: ' + combined.length);
+        }
+
+        function buildBlastAll() {
+            const emails = getEmailsByStatus('all');
+            if (!emails.length) {
+                alert('No members with email addresses found.');
+                return;
+            }
+            document.getElementById('blastEmailList').value = emails.join('; ');
+            alert(emails.length + ' email(s) collected from all members.');
+        }
+
+        function clearBlastList() {
+            if (!confirm('Clear the email blast list?')) return;
+            document.getElementById('blastEmailList').value = '';
+        }
+
+        function copyBlastList() {
+            const box = document.getElementById('blastEmailList');
+            if (!box.value.trim()) {
+                alert('No emails to copy. Build the list first.');
+                return;
+            }
+            box.select();
+            document.execCommand('copy');
+            alert('Emails copied. Paste into the BCC field of your email.');
+        }
+
+        // Accounting
+        function renderAccounting() {
+            const db = loadDB();
+            const now = new Date();
+
+            // Monthly summary
+            const monthly = {};
+            db.invoices.forEach(inv => {
+                const key = inv.month; // yyyy-mm
+                if (!monthly[key]) {
+                    monthly[key] = { invoiced: 0, paid: 0 };
+                }
+                monthly[key].invoiced += inv.amount;
+                if (inv.status === 'paid') monthly[key].paid += inv.amount;
+            });
+
+            const monthlyBody = document.getElementById('acctMonthlyBody');
+            const monthKeys = Object.keys(monthly).sort();
+            if (!monthKeys.length) {
+                monthlyBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#999;">No invoice data yet.</td></tr>';
+            } else {
+                monthlyBody.innerHTML = monthKeys.map(key => {
+                    const m = monthly[key];
+                    const outstanding = m.invoiced - m.paid;
+                    const label = new Date(key + '-01').toLocaleDateString('en-US',{month:'short',year:'numeric'});
+                    return `
+                        <tr>
+                            <td>${label}</td>
+                            <td>$${m.invoiced.toFixed(2)}</td>
+                            <td>$${m.paid.toFixed(2)}</td>
+                            <td>$${outstanding.toFixed(2)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Aging report
+            const agingMap = {}; // memberId -> buckets
+            db.invoices
+                .filter(inv => inv.status !== 'paid')
+                .forEach(inv => {
+                    const memberId = inv.memberId;
+                    if (!agingMap[memberId]) {
+                        agingMap[memberId] = { '0_30':0, '31_60':0, '61_90':0, '90_plus':0 };
+                    }
+                    const invDate = new Date(inv.dateCreated || (inv.month + '-01'));
+                    const diffDays = Math.floor((now - invDate)/(1000*60*60*24));
+                    let bucket;
+                    if (diffDays <= 30) bucket = '0_30';
+                    else if (diffDays <= 60) bucket = '31_60';
+                    else if (diffDays <= 90) bucket = '61_90';
+                    else bucket = '90_plus';
+                    agingMap[memberId][bucket] += inv.amount;
+                });
+
+            const agingBody = document.getElementById('acctAgingBody');
+            const memberIds = Object.keys(agingMap);
+            if (!memberIds.length) {
+                agingBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#999;">No unpaid invoices.</td></tr>';
+            } else {
+                agingBody.innerHTML = memberIds.map(id => {
+                    const m = db.members.find(x => x.id == id);
+                    const b = agingMap[id];
+                    const name = m ? (m.firstName + ' ' + m.lastName) : 'Unknown';
+                    const email = m ? m.email : '';
+                    return `
+                        <tr>
+                            <td>${name}</td>
+                            <td>${email}</td>
+                            <td>$${b['0_30'].toFixed(2)}</td>
+                            <td>$${b['31_60'].toFixed(2)}</td>
+                            <td>$${b['61_90'].toFixed(2)}</td>
+                            <td>$${b['90_plus'].toFixed(2)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function exportInvoiceLedgerCSV() {
+            const db = loadDB();
+            let csv = 'Invoice ID,Member Name,Email,Month,Date Created,Amount,Status\n';
+            db.invoices.forEach(inv => {
+                const m = db.members.find(x => x.id === inv.memberId);
+                const name = m ? (m.firstName + ' ' + m.lastName) : '';
+                const email = m ? m.email : '';
+                csv += `"${String(inv.id).slice(0,8)}","${name}","${email}","${inv.month}","${inv.dateCreated}","${inv.amount}","${inv.status}"\n`;
+            });
+            downloadFile(csv,'angela-harvey-invoice-ledger-v7.csv','text/csv');
+        }
+
+        function exportAgingCSV() {
+            const db = loadDB();
+            const now = new Date();
+            const agingMap = {};
+            db.invoices
+                .filter(inv => inv.status !== 'paid')
+                .forEach(inv => {
+                    const memberId = inv.memberId;
+                    if (!agingMap[memberId]) {
+                        agingMap[memberId] = { '0_30':0, '31_60':0, '61_90':0, '90_plus':0 };
+                    }
+                    const invDate = new Date(inv.dateCreated || (inv.month + '-01'));
+                    const diffDays = Math.floor((now - invDate)/(1000*60*60*24));
+                    let bucket;
+                    if (diffDays <= 30) bucket = '0_30';
+                    else if (diffDays <= 60) bucket = '31_60';
+                    else if (diffDays <= 90) bucket = '61_90';
+                    else bucket = '90_plus';
+                    agingMap[memberId][bucket] += inv.amount;
+                });
+
+            let csv = 'Member Name,Email,0-30,31-60,61-90,90+\n';
+            Object.keys(agingMap).forEach(id => {
+                const m = db.members.find(x => x.id == id);
+                const name = m ? (m.firstName + ' ' + m.lastName) : '';
+                const email = m ? m.email : '';
+                const b = agingMap[id];
+                csv += `"${name}","${email}","${b['0_30']}","${b['31_60']}","${b['61_90']}","${b['90_plus']}"\n`;
+            });
+            downloadFile(csv,'angela-harvey-aging-v7.csv','text/csv');
+        }
+
+        // Export / Data
+        function exportMembersCSV() {
+            const db = loadDB();
+            let csv = 'First Name,Last Name,Status,Email,Phone,Join Date,Street,City,State,ZIP,Notes,Last Invoice\n';
+            db.members.forEach(m => {
+                const row = [
+                    m.firstName, m.lastName, m.status, m.email, m.phone,
+                    m.joinDate, m.street || '', m.city || '', m.state || '', m.zip || '',
+                    (m.notes || '').replace(/"/g,'""'),
+                    m.lastInvoice || ''
+                ].map(v => `"${v}"`).join(',');
+                csv += row + '\n';
+            });
+            downloadFile(csv, 'angela-harvey-members-v7.csv', 'text/csv');
+        }
+
+        function exportDatabaseJSON() {
+            const db = loadDB();
+            downloadFile(JSON.stringify(db, null, 2), 'angela-harvey-db-v7.json', 'application/json');
+        }
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], {type});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearAllData() {
+            if (!confirm('This will delete ALL members and invoices for Version 7. Continue?')) return;
+            localStorage.removeItem(STORAGE_KEY_V7);
+            alert('All data cleared.');
+            refreshUI();
+        }
+
+        window.addEventListener('load', () => {
+            const joinInput = document.getElementById('joinDate');
+            if (joinInput) joinInput.value = new Date().toISOString().split('T')[0];
+            const monthInput = document.getElementById('invoiceMonth');
+            if (monthInput) monthInput.value = new Date().toISOString().slice(0,7);
+            refreshUI();
+        });
+    </script>
+</body>
+</html>
